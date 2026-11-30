@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[hidelinks,pdfauthor={Naoki Yoshida},pdftitle={A positive logarithmic correction for non-overlapping codes}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\mean}{\overline{\ell}}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{A positive logarithmic correction for non-overlapping codes}
+\author{Naoki Yoshida\\\normalsize Independent researcher}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed alphabet size $q\ge2$ and all sufficiently large block
+lengths $n$, we construct a non-overlapping code whose normalized size
+$n|\C_n|/q^n$ equals
+$\frac{q-1}{q\ee}\bigl(1+\frac{\log_q n}{n}\bigr)+O_q(1/n)$.
+Thus the size exceeds the sharp leading constant at every sufficiently
+large length. A radix-$q$ expansion selects markers of different lengths
+while leaving only two types of forbidden endings. A first-order
+inclusion--exclusion expansion yields the positive correction and an
+explicit approximation with error $O_q((\log n)^2/n^2)$. As a consequence,
+the classical Gilbert--Levenshtein construction, optimized over its initial
+zero run, can be maximum at only $O_q(\sqrt N)$ of the lengths $n\le N$.
+\end{abstract}
+
+\section{The size above the leading term}
+Let $S_n(q)$ be the maximum size of a code in $\{0,\dots,q-1\}^n$ for
+which no nonempty proper prefix of any codeword is a suffix of any
+codeword, including itself. Write $a=(q-1)/q$. The leading scale for
+$S_n(q)$ is $(a/\ee)q^n/n$. Blackburn gives the matching upper estimate
+with normalized error $O_q(n^{-1/4})$ \cite[Theorem 1]{blackburn}.
+The classical Gilbert--Levenshtein construction reaches the leading
+constant along selected lengths, and its dependence on the logarithmic
+phase of $n$ is described by Levy and Yaakobi \cite[Theorem 4.4]{levy}.
+Chee, Kiah, Purkayastha and Wang state the lower bound $a/\ee$ for the
+limit inferior of the normalized optimum \cite[Theorem 1.1]{chee}.
+Blackburn, Nasr Esfahani, Kreher and Stinson ask for a construction
+improving the classical binary codes away from powers of two
+\cite[Section VII]{question}. An equal-length marker construction
+attains $a/\ee+O_q((\log n)/n)$ for every sufficiently large $n$
+\cite{alllength}.
+
+\begin{theorem}\label{th:main}
+For every fixed integer $q\ge2$ there are explicit length-$n$
+non-overlapping codes $\C_n$ satisfying
+\[
+  \frac{n|\C_n|}{q^n}
+   = \frac{a}{\ee}\left(1+\frac{\log_q n}{n}\right)
+       +O_q(1/n).
+\]
+Consequently $nS_n(q)/q^n>a/\ee$ for every sufficiently large $n$, and
+\[
+ \liminf_{n\to\infty}\frac{n}{\log_q n}
+       \left(\frac{n S_n(q)}{q^n}-\frac a\ee\right)
+      \ \ge\ \frac a\ee .
+\]
+\end{theorem}
+
+Here the equality describes a specific family, while the optimum inherits
+its lower bound. Our construction allows the initial marker to have a
+variable length inside a fixed-length codeword. Sets of synchronizing
+words appear in Levenshtein's constructions \cite[Section 4]{levenshtein}.
+Wang and Wang give exact generating functions for avoidance of a
+variable-length non-overlapping family \cite[Section IV]{wang}.
+We use such a family to tune the total density of markers without paying
+a separate boundary cost for each possible length.
+
+\section{Choosing the markers}
+Use the letters $0,\dots,q-1$ and let $J=\{1,\dots,q-1\}$. For
+$n\ge\max(64,q^3)$ put
+\[
+ k=\lfloor\log_q(na)\rfloor,\qquad
+ G=0^k J,\qquad g=\frac{q-1}{q^{k+1}}.
+\]
+The set $G$ consists of guards of length $k+1$. Their density $g$ in a
+random window satisfies $1\le ng<q$. To select a fraction close to
+$1/(ng)$ of their continuations, write the integer
+\[
+ T=\min\left(q^k-1,\left\lfloor\frac{q^k}{ng}\right\rfloor\right)
+   =\sum_{j=0}^{k-1}d_jq^{k-1-j}
+\]
+in base $q$, with leading zeros permitted. Use the marker set
+\[
+ \Hh=\left\{\,0^k b\,0^j c:\ b\in J,\quad 0\le j<k,\quad
+                          1\le c\le d_j\,\right\}.
+\]
+For each $j$, the $(q-1)d_j$ markers of length $\ell_j=k+j+2$
+have total probability $p_j=g d_jq^{-j-1}$ at any specified start.
+They are prefix-free, since the second nonzero letter determines the
+end. Their combined probability and their mean length are
+\[
+  p=\sum_jp_j=gTq^{-k},\qquad
+  \mean=p^{-1}\sum_j\ell_jp_j .
+\]
+The rounding in $T$, including the endpoint $ng=1$, gives
+$0\le1/n-p\le gq^{-k}=O_q(n^{-2})$. Moreover
+$\sum_{j\ge0}j(q-1)q^{-j-1}=1/(q-1)$ and
+$T/q^k\ge 1/q-q^{-k}$, so $\mean=k+O_q(1)$. All marker lengths are
+at most $M=2k+1$.
+
+No marker contains another. Indeed, the only run of $k$ zeros begins at
+the first position, and markers with the same start are prefix-free.
+A proper suffix of length at most $k$ ends in a nonzero letter and cannot
+equal any marker prefix of that length. A longer suffix matching a prefix
+would begin with an internal run of $k$ zeros. These facts rule out
+every overlap of distinct occurrences, including two occurrences of the
+same marker.
+
+Define $\C_n$ by requiring that the word begin with a marker, contain
+no later marker, and have no nonempty proper marker prefix as a suffix.
+This code is non-overlapping. In fact, a proposed overlap with another
+word either stops strictly inside its initial marker, giving a forbidden
+ending, or includes that marker, giving a later occurrence.
+The suffix condition has a short description. Every proper marker prefix
+ends in $0$ except the guards $0^k b$, and each guard is a proper prefix
+because $T>0$. Thus a word may end neither in $0$ nor in a guard.
+
+Let $P_s$ be the probability that a uniformly random word of length $s$
+contains no marker. After placing the first marker, every remaining
+occurrence must lie wholly in the tail, since two markers cannot overlap.
+Appending a zero or a guard to an avoiding word preserves avoidance. For
+a zero this follows from the final nonzero letter of every marker. For a
+guard, a newly completed marker would have a nonempty suffix equal to
+a prefix of the guard, which is itself a proper marker prefix. The two
+ending events are disjoint. Since $n\ge3M$, they are decided within the
+tail after any initial marker. The exact density is therefore
+\begin{equation}\label{eq:density}
+ \frac{|\C_n|}{q^n}
+   =\sum_{j=0}^{k-1}p_j
+       \left(P_{n-\ell_j}-q^{-1}P_{n-\ell_j-1}
+                      -gP_{n-\ell_j-k-1}\right).
+\end{equation}
+For exact evaluation one may use integer counts $A_s=q^sP_s$ with
+$A_0=1$, $A_s=0$ for $s<0$, and
+\[
+ A_s=qA_{s-1}-\sum_j(q-1)d_j A_{s-\ell_j}\qquad(s\ge1).
+\]
+In this recurrence an extension that completes a marker has a unique
+terminal marker. An avoiding prefix can precede it freely, because any
+other occurrence crossing the join would overlap it.
+
+\section{A first-order expansion for avoidance}
+\begin{lemma}\label{lem:exp}
+Suppose a set of markers of maximum length $M$ admits no overlapping
+occurrences, including containments, and is prefix-free. Write $p$ for
+its total start probability and $\mean$ for its mean length conditional
+on a start. If $x=np$ stays bounded and $u$ is an integer with
+$0\le u\le\min\{cM,n\}$,
+then
+\[
+ P_{n-u}=\ee^{-x}\!\left(1+
+ \frac{xu-(x^2-x)(\mean-1)-x^2/2}{n}\right)
+ +O\!\left(\frac{M^2}{n^2}\right).
+\]
+The implied constant depends only on $c$ and an upper bound for $x$.
+\end{lemma}
+\begin{proof}
+Consider $r$ markers placed in order of increasing start. For fixed
+lengths $\ell_1,\ldots,\ell_r$ the number of disjoint placements in
+$n-u$ letters is $\binom{n-u-\sum_i(\ell_i-1)}r$, taken as zero when
+they do not fit. This follows by subtracting the occupied lengths and
+distributing the free positions among the $r+1$ gaps. The probabilities
+of specified markers on disjoint intervals multiply, while intersecting
+placements cannot occur. Consequently, in inclusion--exclusion the
+$r$th term is
+\[
+ \frac{(-x)^r}{r!}\,\E\prod_{h=0}^{r-1}(1-v_h)_+,\qquad
+ v_h=\frac{u+\sum_{i=1}^r(\ell_i-1)+h}{n},
+\]
+where $(y)_+=\max(0,y)$ and the lengths are independent draws from the
+conditional marker-length distribution. The product also vanishes for
+infeasible placements.
+
+For nonnegative $v_h$ and $V=\sum_h v_h$,
+\[
+ 0\le \prod_h(1-v_h)_+-1+V\le V^2/2 .
+\]
+When every $v_h\le1$, the first two Bonferroni inequalities applied to
+independent events of probabilities $v_h$ bound the remainder by
+$\sum_{h<i}v_hv_i$. When some $v_h>1$, the remainder is $V-1$ and the
+same displayed bound follows directly. Since
+$nV\le ru+r^2M+r^2/2$, summing the absolute errors against $x^r/r!$
+costs $O(M^2/n^2)$. The linear term has numerator
+\[
+ n\E V = ru+r^2(\mean-1)+r(r-1)/2 .
+\]
+The exponential series with argument $-x$ sums the three terms on the
+right to $-xu\ee^{-x}$, $(x^2-x)(\mean-1)\ee^{-x}$ and
+$x^2\ee^{-x}/2$, respectively, which proves the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For the selected markers $x=1+O_q(1/n)$. Lemma~\ref{lem:exp} gives,
+uniformly for the offsets in \eqref{eq:density},
+\[
+ P_{n-u}=\ee^{-x}\left(1+\frac{u-1/2}{n}\right)
+                       +O_q(M^2/n^2).
+\]
+On substitution, the three terminal terms contribute a base factor
+$a-g$. In the first-order term the average of $\ell_j$ is $\mean$,
+the one-letter offset costs $1/q$, and the extra offset weighted by
+$g=O_q(1/n)$ contributes only $O_q(M/n^2)$. Finally,
+$x\ee^{-x}=\ee^{-1}+O_q(n^{-2})$ because its derivative vanishes at
+$x=1$. Together these give the explicit approximation
+\begin{equation}\label{eq:explicit}
+ \frac{n|\C_n|}{q^n} =
+   \frac a\ee+
+   \frac{a(\mean-\tfrac12)-1/q-ng}{\ee n}
+   +O_q\!\left(\frac{(\log n)^2}{n^2}\right).
+\end{equation}
+Since $\mean=k+O_q(1)=\log_q n+O_q(1)$ and $ng<q$, the claimed
+logarithmic term follows.
+\end{proof}
+
+\section{How often can a classical code be maximum?}
+Blackburn observes that the classical binary family could have maximum
+cardinality at infinitely many lengths \cite[Introduction]{blackburn}.
+Theorem~\ref{th:main} gives a sparsity bound on such lengths.
+
+\begin{corollary}\label{cor:sparse}
+Fix $q\ge2$. If a Gilbert--Levenshtein code equals $S_n(q)$, then for
+some integer $r\ge1$,
+\[
+       \left|n-\frac{q^{r+1}}{q-1}\right|=O_q(\sqrt n).
+\]
+There are $O_q(\sqrt N)$ such lengths $n\le N$, allowing the classical
+run parameter to be optimized separately at every length.
+\end{corollary}
+\begin{proof}
+Use the single-length set of guards $0^rJ$, of length $m=r+1$, total
+probability $p_0=(q-1)/q^m$, and write $y=np_0$. The classical code
+starts with a guard, has no later guard, and ends in a nonzero letter.
+This is the usual zero-run construction because a later run of at least
+$r$ zeros must eventually end at a nonzero letter. Its normalized size is
+\[
+ F=n|C_{\rm GL}|/q^n
+    =y\bigl(P_{n-m}^{(0)}-q^{-1}P_{n-m-1}^{(0)}\bigr),
+\]
+where $P_s^{(0)}$ denotes avoidance of these guards and $n\ge m+1$.
+We first localize $y$ for a maximizing classical code. By
+Theorem~\ref{th:main}, $F\ge a/(2\ee)$ for large $n$. As $F\le y$,
+this implies $m\le\log_q n+O_q(1)$. In particular, $n-m\ge m$.
+For $s\ge m$, the avoidance recurrence and its monotonicity give
+\[
+ P_s^{(0)}=P_{s-1}^{(0)}-p_0P_{s-m}^{(0)}
+                    \le(1-p_0)P_{s-1}^{(0)}.
+\]
+It follows that $F\le y\exp(-y+(2m-1)p_0)$. The product $mp_0$ is
+bounded uniformly in $m$ for fixed $q$. Therefore $y$ lies in a compact
+subinterval of $(0,\infty)$ depending only on $q$, and
+$r=\log_q n+O_q(1)$.
+
+Applying Lemma~\ref{lem:exp} at offsets $m$ and $m+1$ now yields
+\[
+ F=a y\ee^{-y}
+      +\frac{a y\ee^{-y}(2y-y^2)r}{n}+O_q(1/n).
+\]
+The product $y\ee^{-y}(2y-y^2)$ is at most $1/\ee$, since
+$2y-y^2\le1$ and $y\ee^{-y}\le1/\ee$. A comparison with
+Theorem~\ref{th:main} cancels the common bound
+$(a/\ee)(\log_q n)/n$ and shows that $1/\ee-y\ee^{-y}=O_q(1/n)$.
+On the compact interval for $y$, the left-hand side is bounded below by
+a positive constant times $(y-1)^2$. This follows from the strict
+maximum at $1$ and the second derivative there. Hence
+$|y-1|=O_q(n^{-1/2})$, giving the stated distance after division by
+$p_0=y/n$.
+
+For each center $q^{r+1}/(q-1)$ of order $X$, the allowed interval
+contains $O_q(\sqrt X)$ integers. The centers grow geometrically, so
+summing these counts up to a constant multiple of $N$ gives
+$O_q(\sqrt N)$.
+\end{proof}
+
+\section*{Numerical checks}
+At binary length $1448$, the return digits are $101101010$ and the
+exact recurrence gives $n|\C_n|/2^n\simeq0.184894522325$ to
+twelve decimal places. Equation~\eqref{eq:explicit} gives
+$0.184884803734$ before its error term. At $5792$, the corresponding
+values are $0.184240429770$ and $0.184239506470$. In both examples
+the counts exceed $1/(2\ee)=0.183939720586\ldots$. The accompanying
+program checks small codes by comparing every prefix length against all
+suffixes and compares the recurrence with a finite-state enumeration.
+
+\section*{Acknowledgments}
+Naoki Yoshida initiated this project and publishes it under the GitHub
+handle Crazykimwipe. OpenAI Codex developed the mathematical arguments and text
+throughout the paper, wrote the counting and verification programs, and
+ran the numerical and exhaustive checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{blackburn} S.~R. Blackburn, A tight upper bound on non-overlapping
+codes, \href{https://arxiv.org/abs/2611.21913v2}{arXiv:2611.21913v2} (2026).
+\bibitem{levy} M. Levy and E. Yaakobi, Mutually uncorrelated codes for DNA
+storage, \emph{IEEE Trans. Inf. Theory} 65 (2019), 3671--3691.
+\href{https://arxiv.org/abs/1804.05371}{arXiv:1804.05371}.
+\bibitem{chee} Y.~M. Chee, H.~M. Kiah, P. Purkayastha and C. Wang,
+Cross-bifix-free codes within a constant factor of optimality,
+\emph{IEEE Trans. Inf. Theory} 59 (2013), 4668--4674.
+\href{https://doi.org/10.1109/TIT.2013.2252952}{doi:10.1109/TIT.2013.2252952}.
+\bibitem{question} S.~R. Blackburn, N. Nasr Esfahani, D.~L. Kreher and
+D.~R. Stinson, Constructions and bounds for codes with restricted overlaps,
+\emph{IEEE Trans. Inf. Theory} 70 (2024), 2479--2490.
+\href{https://doi.org/10.1109/TIT.2023.3304712}{doi:10.1109/TIT.2023.3304712}.
+\bibitem{alllength} Crazykimwipe, Non-overlapping codes attaining the sharp
+constant at every sufficiently large length, version 1.0.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24688725}{doi:10.5281/zenodo.24688725}.
+\bibitem{levenshtein} V.~I. Levenshtein, Combinatorial problems motivated
+by comma-free codes, \emph{J. Combin. Des.} 12 (2004), 184--196.
+\href{https://doi.org/10.1002/jcd.10071}{doi:10.1002/jcd.10071}.
+\bibitem{wang} G. Wang and Q. Wang, $Q$-ary non-overlapping codes:
+a generating function approach, \emph{IEEE Trans. Inf. Theory} 68
+(2022), 5154--5164.
+\href{https://doi.org/10.1109/TIT.2022.3167845}{doi:10.1109/TIT.2022.3167845}.
+\end{thebibliography}
+\end{document}

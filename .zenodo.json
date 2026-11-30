@@ -1,0 +1,11 @@
+{
+  "title": "A positive logarithmic correction for non-overlapping codes",
+  "description": "Research preprint and exact counting software. Variable-length markers in fixed-length non-overlapping codes give a positive logarithmic correction to the known limiting density at every sufficiently large length. For fixed alphabet size, the classical family can be optimal at only O(sqrt(N)) of the first N lengths.",
+  "creators": [{"name": "Yoshida, Naoki", "affiliation": "Independent researcher"}],
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": ["non-overlapping codes", "coding theory", "inclusion-exclusion", "asymptotic enumeration"]
+}
