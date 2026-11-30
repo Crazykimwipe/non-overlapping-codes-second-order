@@ -2,6 +2,13 @@
 
 [Paper (PDF)](second-order.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24690069) · [日本語](README.ja.md) · [Earlier results](prior-work.md)
 
+## Companion papers
+
+- [All-length construction](https://github.com/Crazykimwipe/non-overlapping-codes) · [Version DOI](https://doi.org/10.5281/zenodo.24690063). Constructs non-overlapping codes that attain the sharp leading constant at every sufficiently large word length.
+- [Exact alphabet threshold](https://github.com/Crazykimwipe/non-overlapping-code-thresholds) · [Version DOI](https://doi.org/10.5281/zenodo.24690071). Determines the least alphabet size beyond which the elementary split construction is optimal at each fixed word length.
+
+## Overview
+
 For a fixed alphabet of size $q\ge2$, let $S_n(q)$ be the maximum number of length-$n$ words with no proper nonempty prefix equal to a suffix, including within one word. The leading constant for $nS_n(q)/q^n$ is $a/e$, where $a=1-1/q$. We give an explicit family with
 
 $$

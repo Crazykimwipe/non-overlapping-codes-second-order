@@ -2,6 +2,13 @@
 
 [論文 PDF](second-order.pdf) · [この版の DOI](https://doi.org/10.5281/zenodo.24690069) · [English](README.md) · [先行研究](prior-work.md)
 
+## 関連論文
+
+- [全語長での漸近構成](https://github.com/Crazykimwipe/non-overlapping-codes/blob/main/README.ja.md) · [版別 DOI](https://doi.org/10.5281/zenodo.24690063). 十分大きいすべての語長で、最適な先頭定数を達成する非重複符号を構成します。
+- [アルファベットの最小閾値](https://github.com/Crazykimwipe/non-overlapping-code-thresholds/blob/main/README.ja.md) · [版別 DOI](https://doi.org/10.5281/zenodo.24690071). 語長を固定したとき、単純な分割構成が常に最適になる最小の文字数を決定します。
+
+## 概要
+
 文字数 $q$ を固定し、長さ $n$ の非重複符号の最大語数を $S_n(q)$ と書きます。正規化した量 $nS_n(q)/q^n$ は $a/e$ に近づきます。ここで $a=1-1/q$ です。今回、**十分大きいすべての長さで最大値が極限値より上にある**ことを証明しました。
 
 構成した符号そのものについては、極限からのずれが
