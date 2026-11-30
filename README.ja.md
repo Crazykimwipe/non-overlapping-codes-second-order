@@ -1,6 +1,6 @@
 # 非重複符号の最大数は、極限にどちらから近づくか
 
-[論文 PDF](second-order.pdf) · [English](README.md) · [先行研究](prior-work.md)
+[論文 PDF](second-order.pdf) · [この版の DOI](https://doi.org/10.5281/zenodo.24690069) · [English](README.md) · [先行研究](prior-work.md)
 
 文字数 $q$ を固定し、長さ $n$ の非重複符号の最大語数を $S_n(q)$ と書きます。正規化した量 $nS_n(q)/q^n$ は $a/e$ に近づきます。ここで $a=1-1/q$ です。今回、**十分大きいすべての長さで最大値が極限値より上にある**ことを証明しました。
 

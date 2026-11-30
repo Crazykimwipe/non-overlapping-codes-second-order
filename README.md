@@ -1,6 +1,6 @@
 # A positive logarithmic correction for non-overlapping codes
 
-[Paper (PDF)](second-order.pdf) · [日本語](README.ja.md) · [Earlier results](prior-work.md)
+[Paper (PDF)](second-order.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24690069) · [日本語](README.ja.md) · [Earlier results](prior-work.md)
 
 For a fixed alphabet of size $q\ge2$, let $S_n(q)$ be the maximum number of length-$n$ words with no proper nonempty prefix equal to a suffix, including within one word. The leading constant for $nS_n(q)/q^n$ is $a/e$, where $a=1-1/q$. We give an explicit family with
 
